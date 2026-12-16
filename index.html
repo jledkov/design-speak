@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="red">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,236 +11,97 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Design Speak App</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
-<style>
-/* Design Speak — full app with real per-unit content (17 units, A/B/C).
-   Swiss: type + whitespace, 8px grid. Progress is real (localStorage). */
-:root{
-  --paper:#F4F3EE; --ink:#16150F; --muted:#8A887E; --accent:#E12D1B;
-  --f:"Helvetica Neue","Helvetica","Inter",Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#121210; --ink:#F1EFE7; --muted:#827F75; --accent:#F23A26; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#121210; --ink:#F1EFE7; --muted:#827F75; --accent:#F23A26; color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--f);
-  font-size:17px;line-height:24px;font-feature-settings:"tnum" 1;
-  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
-button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;
-  -webkit-tap-highlight-color:transparent}
-.tnum{font-variant-numeric:tabular-nums}
-[hidden]{display:none!important}
-.pad{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
-.label{font-weight:700;font-size:13px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.ar{display:inline-block;width:.74em;height:.74em;vertical-align:-0.01em;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:square;stroke-linejoin:miter;margin:0 .02em}
-.hero .n,.stat .n,.unit .head,.q,.card .word,.w-continue,.back,.next,.card .reveal,
-.o-strong,.o-weak,.o-q,.stitle,.opt{text-box-trim:trim-end;text-box-edge:cap alphabetic}
-.ru{margin-top:8px;color:var(--muted);font-size:14px;line-height:16px}
-body.hide-ru .ru{display:none}
+<link rel="stylesheet" href="leds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
 
-.poster{max-width:500px;margin:0 auto;min-height:100%;background:var(--accent);color:#000;
-  display:grid;grid-template-rows:auto 1fr auto;
-  padding-top:max(40px,env(safe-area-inset-top,0px));padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
-.poster::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--accent);z-index:61}
-.p-label{font-weight:700;font-size:14px;line-height:24px;letter-spacing:.2em;text-transform:uppercase}
-.p-top{padding-top:8px;display:grid;grid-template-columns:repeat(12,1fr);gap:8px;row-gap:8px}
-.w-n{grid-column:1 / 13;font-weight:900;letter-spacing:-.05em;font-size:clamp(120px,42vw,220px);line-height:.82}
-.p-top .p-label{grid-column:7 / 13}
-.p-mid{align-self:center;display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding-block:24px}
-.w-q{grid-column:1 / 11;font-weight:500;font-size:clamp(21px,6vw,27px);line-height:32px;letter-spacing:-.01em}
-.w-cite{grid-column:7 / 13;margin-top:8px}
-.p-bot{display:flex;flex-wrap:wrap;gap:28px}
-.w-continue{color:#000;font-weight:700;letter-spacing:-.03em;font-size:clamp(25px,7vw,31px);line-height:1}
-.o-weak{grid-column:1 / 13;font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,7vw,32px);line-height:1.05;text-decoration:line-through;text-decoration-thickness:2px;opacity:.72}
-.o-strong{grid-column:1 / 13;margin-top:16px;font-weight:800;letter-spacing:-.03em;font-size:clamp(30px,9vw,44px);line-height:1.04}
-.o-q{grid-column:1 / 13;font-weight:800;letter-spacing:-.03em;font-size:clamp(34px,10vw,48px);line-height:1.02}
-.o-q-ru{grid-column:1 / 13;margin-top:12px;font-weight:500;font-size:clamp(16px,4.5vw,20px);line-height:24px}
-.p-opt{color:#000;font-weight:800;letter-spacing:-.03em;font-size:clamp(28px,8vw,36px);line-height:1}
-
-.app,.screen{max-width:500px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--paper)}
-.back{align-self:flex-start;color:var(--accent);font-weight:700;letter-spacing:-.03em;font-size:clamp(25px,7vw,31px);line-height:1;padding-top:32px}
-.screen main{flex:1;margin-top:32px}
-.screen main>:first-child{margin-top:0}
-.pivot{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding-top:32px;padding-bottom:32px}
-.pivot::-webkit-scrollbar{display:none}
-.pivot button{flex:none;font-weight:800;letter-spacing:-.03em;font-size:clamp(32px,10vw,40px);line-height:1;color:var(--accent);white-space:nowrap}
-.pivot button[aria-current="true"]{color:var(--ink)}
-.app main{flex:1}
-.level{margin-top:48px;padding-bottom:8px}
-.level:first-child{margin-top:8px}
-.level h2{font-weight:700;font-size:16px;line-height:24px;letter-spacing:-.01em;color:var(--ink)}
-.unit{display:block;width:100%;text-align:left;padding-block:16px}
-.unit .head{font-weight:700;letter-spacing:-.03em;font-size:clamp(25px,7vw,31px);line-height:1.05;color:var(--accent)}
-.unit .sub{margin-top:8px;color:var(--muted);font-size:13px;line-height:16px}
-.unit.done .head{font-weight:300;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
-.unit.locked{cursor:default}
-.unit.locked .head{font-weight:300;color:var(--muted);opacity:.45}
-.unit.locked .sub{opacity:.45}
-.unit.static .head{color:var(--ink)}
-.hero{padding-top:8px}
-.hero .n{font-weight:900;letter-spacing:-.05em;font-size:clamp(110px,36vw,176px);line-height:1}
-.hero .label{margin-top:8px}
-.stat{padding-block:16px}
-.stat .n{font-weight:800;letter-spacing:-.04em;font-size:clamp(56px,17vw,80px);line-height:1}
-.stat .label{margin-top:8px}
-.foot{padding-top:40px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));display:flex;gap:24px}
-.foot button{font-weight:600;font-size:15px;line-height:24px;color:var(--accent)}
-.next{display:block;margin-top:24px;color:var(--accent);font-weight:700;letter-spacing:-.03em;font-size:clamp(25px,7vw,31px);line-height:1}
-.type-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.q{font-weight:800;letter-spacing:-.03em;font-size:clamp(27px,8vw,37px);line-height:1.1;color:var(--ink);margin-top:16px}
-.opts{margin-top:40px}
-.opt{display:block;width:100%;text-align:left;padding-block:16px;color:var(--accent);font-weight:600;letter-spacing:-.01em;font-size:clamp(19px,5.2vw,23px);line-height:1.25}
-.opt.correct{color:var(--ink);font-weight:700}
-.opt.wrong{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
-.fb{margin-top:24px}
-.fb .verdict{font-weight:800;font-size:16px;line-height:24px}
-.fb.ok .verdict{color:var(--accent)}
-.fb.no .verdict{color:var(--ink)}
-.fb-en{margin-top:8px;color:var(--ink);font-weight:600;font-size:16px;line-height:20px}
-.fb .fb-ru{margin-top:4px;font-size:14px;line-height:18px}
-.fixline{margin-top:40px;font-weight:700;letter-spacing:-.02em;font-size:clamp(22px,6vw,28px);line-height:1.35;color:var(--ink)}
-.choice{color:var(--accent);font-weight:700}
-.choice.sel,.choice.correct{color:var(--ink)}
-.choice.wrong{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
-.slash{color:var(--muted);font-weight:400;padding:0 6px}
-.build{margin-top:40px;min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding-bottom:16px;border-bottom:1.5px solid var(--muted)}
-.build:empty::before{content:"Tap the words in order";color:var(--muted);font-weight:400;font-size:14px}
-.bank{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.tile{border:1.5px solid var(--ink);padding:7px 12px;font-weight:600;font-size:15px;letter-spacing:-.01em}
-.tile.used{opacity:.25;pointer-events:none}
-.tmpl{margin-top:24px;color:var(--muted);font-weight:500;font-size:15px;line-height:24px}
-.ta{margin-top:16px;width:100%;min-height:96px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-size:16px;line-height:24px;padding:12px;resize:vertical}
-.ta:focus{outline:2px solid var(--accent);outline-offset:1px}
-.self{margin-top:24px}
-.chk{display:flex;gap:12px;align-items:flex-start;padding-block:10px;width:100%;text-align:left}
-.chk .box{flex:none;width:18px;height:18px;border:1.5px solid var(--ink);margin-top:2px}
-.chk.on .box{background:var(--ink)}
-.chk .t{font-size:15px;line-height:20px}
-.chk .t .ru{display:block;margin-top:2px}
-.model{margin-top:24px}
-.model .m-en{font-weight:600;font-size:16px;line-height:22px;color:var(--ink)}
-.card{padding-top:8px}
-.card .pos{margin-top:0}
-.card .word{font-weight:900;letter-spacing:-.04em;font-size:clamp(44px,13vw,76px);line-height:1;color:var(--ink);margin-top:8px}
-.card .reveal{display:block;margin-top:32px;color:var(--accent);font-weight:700;letter-spacing:-.03em;font-size:clamp(25px,7vw,31px);line-height:1}
-.card .def{margin-top:32px;font-weight:600;font-size:clamp(19px,5vw,22px);line-height:1.2;color:var(--ink)}
-.card .ex{margin-top:24px;font-size:16px;line-height:24px;color:var(--ink);max-width:46ch}
-.card .ex em{font-style:normal;color:var(--accent);font-weight:600}
-.card .rate{margin-top:40px;display:flex;gap:28px}
-.card .rate button{color:var(--accent);font-weight:700;letter-spacing:-.02em;font-size:clamp(20px,6vw,26px);line-height:1;text-align:left}
-.card .rate button .iv{display:block;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.08em;line-height:16px;margin-top:8px}
-.stitle{font-weight:800;letter-spacing:-.03em;font-size:clamp(32px,10vw,40px);line-height:1;margin-bottom:24px}
-.srow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
-.srow-l{font-weight:600;font-size:17px;line-height:24px;color:var(--ink)}
-.toggle{display:flex;gap:16px}
-.toggle button{font-weight:700;font-size:16px;color:var(--muted)}
-.toggle button.on{color:var(--ink)}
-.slink{color:var(--accent);font-weight:600;font-size:16px}
-#installInvite{grid-column:1 / 13;margin-top:32px}
-.inst-lead{margin:0;color:#000;font-weight:600;font-size:clamp(16px,4.2vw,19px);line-height:1.3;max-width:26ch}
-.inst-steps{margin:12px 0 0;color:#000;font-weight:500;font-size:14px;line-height:20px}
-.inst-steps:empty{display:none}
-.inst-steps-s{color:var(--muted);font-size:14px;line-height:20px;padding-bottom:12px}
-.about{padding-top:40px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-.about .label{margin-bottom:16px}
-.about-main{margin:0 0 4px;font-weight:600;font-size:16px;line-height:22px;color:var(--ink);max-width:40ch}
-.about .ru{margin:0 0 12px;max-width:40ch}
-.about-links{display:flex;gap:28px;margin-top:16px}
-.about-links a{color:var(--accent);font-weight:600;font-size:16px;text-decoration:none}
-.about-ver{margin-top:24px;color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.08em}
-</style>
-
-<section class="poster pad" id="onb1">
-  <div class="p-top"><div class="p-label">Design Speak</div></div>
-  <div class="p-mid"><div class="o-weak" id="oWeak"></div><div class="o-strong" id="oStrong"></div></div>
-  <div class="p-bot"><button class="w-continue" id="pitchNext">Continue&nbsp;→</button></div>
+<section class="ds-poster" id="onb1">
+  <div class="poster-top"><div class="ds-poster__label">Design Speak</div></div>
+  <div class="ds-poster__body"><div class="ds-poster__weak" id="oWeak"></div><div class="ds-poster__strong" id="oStrong"></div></div>
+  <div class="ds-poster__bottom"><button class="ds-action ds-action--on-accent ds-arrow" id="pitchNext">Continue</button></div>
 </section>
-<section class="poster pad" id="onb2" hidden>
-  <div class="p-top"><div class="p-label">Design Speak</div></div>
-  <div class="p-mid"><div class="o-q">Want hints in Russian?</div><div class="o-q-ru">Желаете добавить подсказки на русском?</div></div>
-  <div class="p-bot"><button class="p-opt" data-ru="0">No</button><button class="p-opt" data-ru="1">Yes</button></div>
+<section class="ds-poster" id="onb2" hidden>
+  <div class="poster-top"><div class="ds-poster__label">Design Speak</div></div>
+  <div class="ds-poster__body"><div class="ds-poster__question">Want hints in Russian?</div><div class="ds-poster__note poster-ru">Желаете добавить подсказки на русском?</div></div>
+  <div class="ds-poster__bottom"><button class="ds-poster__answer" data-ru="0">No</button><button class="ds-poster__answer" data-ru="1">Yes</button></div>
 </section>
-<section class="poster pad" id="splash" hidden>
-  <div class="p-top"><div class="w-n tnum" id="streakN">1</div><div class="p-label">DAYS</div></div>
-  <div class="p-mid"><p class="w-q" id="quoteText"></p><p class="w-cite p-label" id="quoteCite"></p></div>
-  <div class="p-bot"><button class="w-continue" data-go="app">Continue&nbsp;→</button></div>
+<section class="ds-poster" id="splash" hidden>
+  <div class="poster-top"><div class="ds-poster__number ds-tnum" id="streakN">1</div><div class="ds-poster__label">DAYS</div></div>
+  <div class="ds-poster__body"><p class="ds-poster__quote" id="quoteText"></p><p class="ds-poster__label poster-cite" id="quoteCite"></p></div>
+  <div class="ds-poster__bottom"><button class="ds-action ds-action--on-accent ds-arrow" data-go="app">Continue</button></div>
 </section>
-<section class="poster pad" id="congrats" hidden>
-  <div class="p-top"><div class="p-label">Design Speak</div></div>
-  <div class="p-mid">
-    <div class="o-q">Nice work!</div>
-    <div class="o-q-ru">Отлично! Дальше будет ещё интереснее.</div>
+<section class="ds-poster" id="congrats" hidden>
+  <div class="poster-top"><div class="ds-poster__label">Design Speak</div></div>
+  <div class="ds-poster__body">
+    <div class="ds-poster__question">Nice work!</div>
+    <div class="ds-poster__note poster-ru" id="congratsRu">Отлично! Дальше будет ещё интереснее.</div>
     <div id="installInvite" hidden>
       <p class="inst-lead"></p>
       <p class="inst-steps"></p>
     </div>
   </div>
-  <div class="p-bot">
-    <button class="p-opt" id="installBtn" hidden>Install&nbsp;→</button>
-    <button class="w-continue" id="congratsContinue">Continue&nbsp;→</button>
+  <div class="ds-poster__bottom">
+    <button class="ds-poster__answer ds-arrow" id="installBtn" hidden>Install</button>
+    <button class="ds-action ds-action--on-accent ds-arrow" id="congratsContinue">Continue</button>
   </div>
 </section>
 
-<div class="app" id="app" hidden>
-  <nav class="pivot pad">
-    <button data-tab="learn" aria-current="true">Learn</button>
-    <button data-tab="cards">Cards</button>
-    <button data-tab="progress">Progress</button>
+<div class="ds-app" id="app" hidden>
+  <nav class="ds-pivot" role="tablist">
+    <button role="tab" data-tab="learn" aria-current="true">Learn</button>
+    <button role="tab" data-tab="cards">Cards</button>
+    <button role="tab" data-tab="progress">Progress</button>
   </nav>
-  <main class="pad">
+  <main>
     <section id="panel-learn"></section>
     <section id="panel-cards" hidden>
-      <div class="card" id="cardReview">
-        <div class="pos label" id="cPos"></div>
-        <div class="word" id="cWord"></div>
-        <button class="reveal" id="reveal">Reveal&nbsp;→</button>
-        <div class="bk" id="bk" hidden>
-          <div class="def" id="cDef"></div>
+      <div class="ds-flashcard" id="cardReview">
+        <div class="ds-t-label ds-muted" id="cPos"></div>
+        <div class="ds-flashcard__word" id="cWord"></div>
+        <button class="ds-flashcard__reveal ds-action ds-arrow" id="reveal">Reveal</button>
+        <div id="bk" hidden>
+          <div class="ds-flashcard__definition" id="cDef"></div>
           <div class="ru" id="cDefRu"></div>
-          <div class="ex" id="cEx"></div>
+          <div class="ds-flashcard__example" id="cEx"></div>
           <div class="ru" id="cExRu"></div>
-          <div class="rate">
-            <button data-r="again">Again<span class="iv tnum">10 MIN</span></button>
-            <button data-r="good">Good<span class="iv tnum">1 DAY</span></button>
-            <button data-r="easy">Easy<span class="iv tnum">4 DAYS</span></button>
+          <div class="ds-rate">
+            <button data-r="again">Again<span class="ds-rate__interval ds-tnum">10 MIN</span></button>
+            <button data-r="good">Good<span class="ds-rate__interval ds-tnum">1 DAY</span></button>
+            <button data-r="easy">Easy<span class="ds-rate__interval ds-tnum">4 DAYS</span></button>
           </div>
         </div>
       </div>
       <div id="cardsDone" hidden>
-        <div class="q">All caught up.</div>
+        <div class="ds-t-question ex-q">All caught up.</div>
         <div class="ru">На сегодня карточки закончились.</div>
-        <button class="next" id="cardsRestart">Review again&nbsp;→</button>
+        <button class="ds-action ds-arrow ex-next" id="cardsRestart">Review again</button>
       </div>
     </section>
     <section id="panel-progress" hidden></section>
   </main>
-  <div class="foot pad"><button data-go="settings">Settings</button></div>
+  <div class="foot"><button class="ds-textbutton" data-go="settings">Settings</button></div>
 </div>
 
-<div class="screen pad" id="lesson" hidden>
-  <button class="back" data-back="learn">←&nbsp;Back</button>
+<div class="ds-app screen" id="lesson" hidden>
+  <button class="ds-action ds-arrow-start screen-back" data-back="learn">Back</button>
   <main id="lessonMain"></main>
 </div>
 
-<div class="screen pad" id="settings" hidden>
-  <button class="back" data-back="learn">←&nbsp;Back</button>
+<div class="ds-app screen" id="settings" hidden>
+  <button class="ds-action ds-arrow-start screen-back" data-back="learn">Back</button>
   <main>
-    <div class="stitle">Settings</div>
-    <div class="srow"><span class="srow-l">Russian hints</span>
-      <span class="toggle" id="tgRu"><button data-v="0">No</button><button data-v="1" class="on">Yes</button></span></div>
-    <div class="srow"><span class="srow-l">Theme</span>
-      <span class="toggle" id="tgTheme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></span></div>
-    <div class="srow" id="installRow" hidden><span class="srow-l">Install app</span><button class="slink" id="installBtn2">Install&nbsp;→</button></div>
-    <div class="inst-steps-s" id="installStepsS" hidden></div>
-    <div class="srow"><span class="srow-l">Backup progress</span><button class="slink">Export&nbsp;→</button></div>
-    <div class="srow"><span class="srow-l">Reset (testing)</span><button class="slink" id="resetBtn">Reset&nbsp;→</button></div>
+    <div class="ds-t-heading-l screen-title">Settings</div>
+    <div class="ds-row"><span class="ds-row__label">Russian hints</span>
+      <span class="ds-toggle" id="tgRu" role="radiogroup" aria-label="Russian hints"><button role="radio" data-v="0">No</button><button role="radio" data-v="1">Yes</button></span></div>
+    <div class="ds-row"><span class="ds-row__label">Theme</span>
+      <span class="ds-toggle" id="tgTheme" role="radiogroup" aria-label="Theme"><button role="radio" data-v="light">Light</button><button role="radio" data-v="dark">Dark</button></span></div>
+    <div class="ds-row" id="installRow" hidden><span class="ds-row__label">Install app</span><button class="ds-textbutton ds-arrow" id="installBtn2">Install</button></div>
+    <div class="install-steps" id="installStepsS" hidden></div>
+    <div class="ds-row"><span class="ds-row__label">Backup progress</span><button class="ds-textbutton ds-arrow">Export</button></div>
+    <div class="ds-row"><span class="ds-row__label">Reset (testing)</span><button class="ds-textbutton ds-arrow" id="resetBtn">Reset</button></div>
     <div class="about">
-      <div class="label">About</div>
+      <div class="ds-t-label ds-muted">About</div>
       <p class="about-main">Made by Ivan Ledkov with Claude.</p>
       <p class="ru">Сделал Иван Ледков вместе с Claude.</p>
       <p class="about-main">Your answers never leave your browser — nothing is collected.</p>
@@ -249,7 +110,7 @@ body.hide-ru .ru{display:none}
         <a href="https://ledkov.design" target="_blank" rel="noopener">ledkov.design</a>
         <a href="https://github.com/jledkov/design-speak" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="about-ver tnum">v1.0</div>
+      <div class="about-ver ds-tnum">v1.0</div>
     </div>
   </main>
 </div>
@@ -450,9 +311,9 @@ function escReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 /* ================= screens ================= */
 const SCREENS=['onb1','onb2','splash','congrats','app','lesson','settings'];
 function show(id){SCREENS.forEach(s=>document.getElementById(s).hidden=(s!==id));window.scrollTo(0,0);}
-const tabs=document.querySelectorAll('.pivot button');
+const tabs=document.querySelectorAll('.ds-pivot button');
 function setTab(name){
-  tabs.forEach(x=>{ if(x.dataset.tab===name)x.setAttribute('aria-current','true'); else x.removeAttribute('aria-current'); });
+  tabs.forEach(x=>{ if(x.dataset.tab===name){x.setAttribute('aria-current','true');x.setAttribute('aria-selected','true');}else{x.removeAttribute('aria-current');x.setAttribute('aria-selected','false');} });
   ['learn','cards','progress'].forEach(p=>document.getElementById('panel-'+p).hidden=(p!==name));
   if(name==='learn')renderLearn();
   if(name==='cards')initCards();
@@ -475,11 +336,10 @@ function renderLearn(){
   const wrap=document.getElementById('panel-learn');wrap.innerHTML='';let cur=null;
   UNITS.forEach(u=>{
     if(u.lvl!==cur){cur=u.lvl;const lv=LEVELS.find(l=>l.tag===u.lvl);
-      const h=document.createElement('div');h.className='level';h.innerHTML='<h2>'+u.lvl+'. '+lv.name+'</h2>';wrap.appendChild(h);}
+      const h=document.createElement('div');h.className='ds-group';h.innerHTML='<h2 class="ds-section-title">'+u.lvl+'. '+lv.name+'</h2>';wrap.appendChild(h);}
     const st=lessonState(u);
-    const b=document.createElement('button');b.className='unit '+st;
-    const arrow=(st==='open')?'&nbsp;<svg class="ar" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>':'';
-    b.innerHTML='<div class="head">'+pad2(u.id)+'. '+esc(u.en)+arrow+'</div><div class="sub">'+esc(u.sub)+'</div>';
+    const b=document.createElement('button');b.className='ds-unit'+(st==='done'?' is-done':st==='locked'?' is-locked':'');
+    b.innerHTML='<div class="ds-unit__title'+(st==='open'?' ds-arrow':'')+'">'+pad2(u.id)+'. '+esc(u.en)+'</div><div class="ds-unit__sub">'+esc(u.sub)+'</div>';
     if(st==='locked')b.disabled=true;
     else b.addEventListener('click',()=>openLesson(u.id));
     wrap.appendChild(b);
@@ -492,53 +352,52 @@ function renderProgress(){
   const dc=doneCount();const pct=Math.round(dc/TOTAL_UNITS*100);const cards=Object.keys(S.cards).length;const streak=computeStreak();
   let road='';
   LEVELS.forEach(l=>{const d=UNITS.filter(u=>u.lvl===l.tag&&S.done[u.id]).length;
-    road+='<div class="unit static"><div class="head">'+l.tag+'. '+l.name+'</div><div class="sub">'+d+' / '+l.total+' units</div></div>';});
+    road+='<div class="ds-unit ds-unit--static"><div class="ds-unit__title">'+l.tag+'. '+l.name+'</div><div class="ds-unit__sub">'+d+' / '+l.total+' units</div></div>';});
   document.getElementById('panel-progress').innerHTML=
-    '<div class="hero"><div class="n tnum">'+pct+'%</div><div class="label">of the course</div></div>'+
-    '<div class="level"><h2>This month</h2></div>'+
-    '<div class="stat"><div class="n tnum">'+streak+'</div><div class="label">day streak</div></div>'+
-    '<div class="stat"><div class="n tnum">'+dc+' / '+TOTAL_UNITS+'</div><div class="label">units done</div></div>'+
-    '<div class="stat"><div class="n tnum">'+cards+'</div><div class="label">cards learned</div></div>'+
-    '<div class="level"><h2>Roadmap</h2></div>'+road;
+    '<div class="ds-stat ds-stat--hero"><div class="ds-stat__value ds-tnum">'+pct+'%</div><div class="ds-stat__label">of the course</div></div>'+
+    '<div class="ds-group"><h2 class="ds-section-title">This month</h2></div>'+
+    '<div class="ds-stat"><div class="ds-stat__value ds-tnum">'+streak+'</div><div class="ds-stat__label">day streak</div></div>'+
+    '<div class="ds-stat"><div class="ds-stat__value ds-tnum">'+dc+' / '+TOTAL_UNITS+'</div><div class="ds-stat__label">units done</div></div>'+
+    '<div class="ds-stat"><div class="ds-stat__value ds-tnum">'+cards+'</div><div class="ds-stat__label">cards learned</div></div>'+
+    '<div class="ds-group"><h2 class="ds-section-title">Roadmap</h2></div>'+road;
 }
 
 /* ================= Lesson (data-driven) ================= */
 let activeUnit=null,exIndex=0,exList=[];
-const RIGHT='<svg class="ar" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 function openLesson(id){const u=UNITS.find(x=>x.id===id);if(u&&lessonState(u)==='locked')return;activeUnit=id;exIndex=0;renderLesson(id);show('lesson');}
-function typeRow(label,n){return '<div class="type-row"><span class="label">'+label+'</span><span class="label tnum">'+n+' / 4</span></div>';}
-function fbNode(){return '<div class="fb" hidden><div class="verdict"></div><p class="fb-en"></p><p class="ru fb-ru"></p><button class="next">Continue&nbsp;'+RIGHT+'</button></div>';}
+function typeRow(label,n){return '<div class="type-row"><span class="ds-t-label ds-muted">'+label+'</span><span class="ds-t-label ds-muted ds-tnum">'+n+' / 4</span></div>';}
+function fbNode(){return '<div class="ds-verdict" hidden><div class="ds-verdict__title"></div><p class="ds-verdict__text"></p><p class="ds-verdict__note ru"></p><button class="ds-action ds-arrow ex-next" data-next>Continue</button></div>';}
 function renderLesson(id){
   const c=C[id];const main=document.getElementById('lessonMain');main.innerHTML='';
   exList=[];
   // 1 pick
   const sPick=document.createElement('section');sPick.className='ex';
-  sPick.innerHTML=typeRow('Pick the stronger',1)+'<div class="q">'+esc(c.pick.q)+'</div><div class="ru">'+esc(c.pick.qru)+'</div><div class="opts"></div>'+fbNode();
-  const opts=sPick.querySelector('.opts');
-  c.pick.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.t;b.dataset.ok=o.ok?'1':'0';
+  sPick.innerHTML=typeRow('Pick the stronger',1)+'<div class="ds-t-question ex-q">'+esc(c.pick.q)+'</div><div class="ru">'+esc(c.pick.qru)+'</div><div class="ex-opts"></div>'+fbNode();
+  const opts=sPick.querySelector('.ex-opts');
+  c.pick.opts.forEach(o=>{const b=document.createElement('button');b.className='ds-option';b.textContent=o.t;b.dataset.ok=o.ok?'1':'0';
     b.addEventListener('click',()=>{if(sPick._done)return;sPick._done=true;
-      opts.querySelectorAll('.opt').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('correct');else x.classList.add('wrong');});
+      opts.querySelectorAll('.ds-option').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('is-correct');else x.classList.add('is-wrong');});
       showFB(sPick,o.ok,c.pick.fe,c.pick.fr);});opts.appendChild(b);});
   main.appendChild(sPick);exList.push(sPick);
   // 2 fix
   const sFix=document.createElement('section');sFix.className='ex';sFix.hidden=true;
-  sFix.innerHTML=typeRow('Fix the tense',2)+'<div class="q">Put it in the past — what you did.</div><div class="ru">Поставь в прошедшее — что ты сделал.</div><div class="fixline"></div>'+fbNode();
-  buildFix(sFix.querySelector('.fixline'),c.fix,sFix,(ok)=>showFB(sFix,ok,c.fix.he,c.fix.hr));
+  sFix.innerHTML=typeRow('Fix the tense',2)+'<div class="ds-t-question ex-q">Put it in the past — what you did.</div><div class="ru">Поставь в прошедшее — что ты сделал.</div><div class="ds-sentence ex-sentence"></div>'+fbNode();
+  buildFix(sFix.querySelector('.ds-sentence'),c.fix,sFix,(ok)=>showFB(sFix,ok,c.fix.he,c.fix.hr));
   main.appendChild(sFix);exList.push(sFix);
   // 3 assemble
   const sAsm=document.createElement('section');sAsm.className='ex';sAsm.hidden=true;
-  sAsm.innerHTML=typeRow('Build the sentence',3)+'<div class="q">Put the words in order to form one strong sentence.</div><div class="ru">'+esc(c.asm.ru)+'</div><div class="build"></div><div class="bank"></div><button class="next asm-check" hidden>Check&nbsp;'+RIGHT+'</button>'+fbNode();
+  sAsm.innerHTML=typeRow('Build the sentence',3)+'<div class="ds-t-question ex-q">Put the words in order to form one strong sentence.</div><div class="ru">'+esc(c.asm.ru)+'</div><div class="ds-answer" data-placeholder="Tap the words in order"></div><div class="ds-tiles"></div><button class="ds-action ds-arrow ex-next asm-check" hidden>Check</button>'+fbNode();
   buildAssemble(sAsm,c.asm);
   main.appendChild(sAsm);exList.push(sAsm);
   // 4 free
   const sFree=document.createElement('section');sFree.className='ex';sFree.hidden=true;
-  let chk='';c.free.cl.forEach(it=>{chk+='<button class="chk"><span class="box"></span><span class="t">'+esc(it[0])+'<span class="ru">'+esc(it[1])+'</span></span></button>';});
-  sFree.innerHTML=typeRow('Your own screen',4)+'<div class="q">'+esc(c.free.t)+'</div><div class="ru">'+esc(c.free.tr)+'</div><div class="tmpl">'+esc(c.free.tmpl)+'</div><textarea class="ta" placeholder="Type in English…"></textarea><button class="next free-check">Check myself&nbsp;'+RIGHT+'</button><div class="self" hidden>'+chk+'<div class="model"><div class="m-en">'+esc(c.free.m)+'</div></div><button class="next">Finish&nbsp;'+RIGHT+'</button></div>';
-  sFree.querySelectorAll('.chk').forEach(x=>x.addEventListener('click',()=>x.classList.toggle('on')));
+  let chk='';c.free.cl.forEach(it=>{chk+='<button class="ds-check" role="checkbox" aria-checked="false"><span class="ds-check__box"></span><span>'+esc(it[0])+'<span class="ru">'+esc(it[1])+'</span></span></button>';});
+  sFree.innerHTML=typeRow('Your own screen',4)+'<div class="ds-t-question ex-q">'+esc(c.free.t)+'</div><div class="ru">'+esc(c.free.tr)+'</div><div class="ex-template">'+esc(c.free.tmpl)+'</div><textarea class="ds-field ex-field" placeholder="Type in English…" aria-label="Your answer"></textarea><button class="ds-action ds-arrow ex-next free-check">Check myself</button><div class="ex-self self" hidden>'+chk+'<div class="ex-model">'+esc(c.free.m)+'</div><button class="ds-action ds-arrow ex-next" data-next>Finish</button></div>';
+  sFree.querySelectorAll('.ds-check').forEach(x=>x.addEventListener('click',()=>x.setAttribute('aria-checked',x.getAttribute('aria-checked')==='true'?'false':'true')));
   sFree.querySelector('.free-check').addEventListener('click',()=>{sFree.querySelector('.free-check').hidden=true;sFree.querySelector('.self').hidden=false;});
   main.appendChild(sFree);exList.push(sFree);
   // wire all continue/finish
-  main.querySelectorAll('.fb .next, .self .next').forEach(b=>b.addEventListener('click',()=>advance()));
+  main.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>advance()));
 }
 function advance(){
   if(exIndex<exList.length-1){exList[exIndex].hidden=true;exIndex++;exList[exIndex].hidden=false;window.scrollTo(0,0);}
@@ -548,10 +407,10 @@ function advance(){
     else openApp('learn');
   }
 }
-function showFB(sec,ok,en,ru){const fb=sec.querySelector('.fb');
-  fb.classList.toggle('ok',ok);fb.classList.toggle('no',!ok);
-  fb.querySelector('.verdict').textContent=ok?'Strong.':'Not quite.';
-  fb.querySelector('.fb-en').textContent=en;fb.querySelector('.fb-ru').textContent=ru;fb.hidden=false;}
+function showFB(sec,ok,en,ru){const fb=sec.querySelector('.ds-verdict');
+  fb.classList.toggle('is-ok',ok);
+  fb.querySelector('.ds-verdict__title').textContent=ok?'Strong.':'Not quite.';
+  fb.querySelector('.ds-verdict__text').textContent=en;fb.querySelector('.ds-verdict__note').textContent=ru;fb.hidden=false;}
 /* fix builder: generate inline choices from sentence + blanks */
 function buildFix(el,fix,sec,onAll){
   let rest=fix.s,html='';
@@ -559,30 +418,30 @@ function buildFix(el,fix,sec,onAll){
     const pres=pair[0],past=pair[1];
     const m=rest.match(new RegExp('\\b'+escReg(pres)+'\\b'));
     if(m){html+=esc(rest.slice(0,m.index));
-      html+='<span class="blk" data-ans="'+esc(past)+'"><button class="choice" data-v="'+esc(pres)+'">'+esc(pres)+'</button><span class="slash">/</span><button class="choice" data-v="'+esc(past)+'">'+esc(past)+'</button></span>';
+      html+='<span class="blk" data-ans="'+esc(past)+'"><button class="ds-choice" data-v="'+esc(pres)+'">'+esc(pres)+'</button><span class="ds-choice-sep">/</span><button class="ds-choice" data-v="'+esc(past)+'">'+esc(past)+'</button></span>';
       rest=rest.slice(m.index+pres.length);}
   });
   html+=esc(rest);el.innerHTML=html;
-  el.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{
+  el.querySelectorAll('.ds-choice').forEach(c=>c.addEventListener('click',()=>{
     if(sec._done)return;const blk=c.closest('.blk');
-    blk.querySelectorAll('.choice').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
+    blk.querySelectorAll('.ds-choice').forEach(x=>x.classList.remove('is-selected'));c.classList.add('is-selected');
     const blks=[...el.querySelectorAll('.blk')];
-    if(blks.every(b=>b.querySelector('.choice.sel'))){sec._done=true;let ok=true;
-      blks.forEach(b=>{const sel=b.querySelector('.choice.sel');
-        if(sel.dataset.v===b.dataset.ans)sel.classList.add('correct');
-        else{sel.classList.add('wrong');ok=false;b.querySelector('.choice[data-v="'+CSS.escape(b.dataset.ans)+'"]').classList.add('correct');}});
+    if(blks.every(b=>b.querySelector('.ds-choice.is-selected'))){sec._done=true;let ok=true;
+      blks.forEach(b=>{const sel=b.querySelector('.ds-choice.is-selected');
+        if(sel.dataset.v===b.dataset.ans)sel.classList.add('is-correct');
+        else{sel.classList.add('is-wrong');ok=false;b.querySelector('.ds-choice[data-v="'+CSS.escape(b.dataset.ans)+'"]').classList.add('is-correct');}});
       onAll(ok);}
   }));
 }
 /* assemble builder */
 function buildAssemble(sec,asm){
-  const build=sec.querySelector('.build'),bank=sec.querySelector('.bank'),check=sec.querySelector('.asm-check');
+  const build=sec.querySelector('.ds-answer'),bank=sec.querySelector('.ds-tiles'),check=sec.querySelector('.asm-check');
   let order=[];
   asm.tiles.map((t,i)=>({t,i})).sort(()=>Math.random()-.5).forEach(o=>{
-    const b=document.createElement('button');b.className='tile';b.textContent=o.t;
-    b.addEventListener('click',()=>{if(sec._done)return;b.classList.add('used');
-      order.push(o.t);const p=document.createElement('button');p.className='tile';p.textContent=o.t;
-      p.addEventListener('click',()=>{if(sec._done)return;p.remove();b.classList.remove('used');const k=order.lastIndexOf(o.t);if(k>-1)order.splice(k,1);check.hidden=order.length!==asm.tiles.length;});
+    const b=document.createElement('button');b.className='ds-tile';b.textContent=o.t;
+    b.addEventListener('click',()=>{if(sec._done)return;b.classList.add('is-used');
+      order.push(o.t);const p=document.createElement('button');p.className='ds-tile';p.textContent=o.t;
+      p.addEventListener('click',()=>{if(sec._done)return;p.remove();b.classList.remove('is-used');const k=order.lastIndexOf(o.t);if(k>-1)order.splice(k,1);check.hidden=order.length!==asm.tiles.length;});
       build.appendChild(p);check.hidden=order.length!==asm.tiles.length;});
     bank.appendChild(b);
   });
@@ -603,18 +462,19 @@ function renderDue(){const c=DUE[cIdx];
   document.getElementById('cEx').innerHTML=ex;document.getElementById('cExRu').textContent=c.exru;
   document.getElementById('reveal').hidden=false;document.getElementById('bk').hidden=true;window.scrollTo(0,0);}
 document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('reveal').hidden=true;document.getElementById('bk').hidden=false;});
-document.querySelectorAll('#panel-cards .rate button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('#panel-cards .ds-rate button').forEach(b=>b.addEventListener('click',()=>{
   S.cards[DUE[cIdx].w]=true;saveState();
   if(cIdx<DUE.length-1){cIdx++;renderDue();}
   else{document.getElementById('cardReview').hidden=true;document.getElementById('cardsDone').hidden=false;}}));
 document.getElementById('cardsRestart').addEventListener('click',initCards);
 
 /* ================= settings ================= */
+function setToggle(sel,pred){document.querySelectorAll(sel+' button').forEach(b=>b.setAttribute('aria-checked',pred(b)?'true':'false'));}
 function setRu(on){document.body.classList.toggle('hide-ru',!on);
-  document.querySelectorAll('#tgRu button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===on));sSet('ds.ru',on?'1':'0');}
+  setToggle('#tgRu',b=>(b.dataset.v==='1')===on);sSet('ds.ru',on?'1':'0');}
 document.querySelectorAll('#tgRu button').forEach(b=>b.addEventListener('click',()=>setRu(b.dataset.v==='1')));
 function applyTheme(v){document.documentElement.setAttribute('data-theme',v);
-  document.querySelectorAll('#tgTheme button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));sSet('ds.theme',v);}
+  setToggle('#tgTheme',x=>x.dataset.v===v);sSet('ds.theme',v);}
 document.querySelectorAll('#tgTheme button').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.v)));
 document.getElementById('resetBtn').addEventListener('click',()=>{try{localStorage.clear();}catch(e){}location.reload();});
 
@@ -639,7 +499,7 @@ async function doInstall(){
   return false;}
 function showCongrats(){
   sSet('ds.installPrompted','1');
-  document.querySelector('#congrats .o-q-ru').style.display=ruOn()?'':'none';
+  document.getElementById('congratsRu').style.display=ruOn()?'':'none';
   const invite=document.getElementById('installInvite');
   if(canOfferInstall()){
     invite.hidden=false;
@@ -658,7 +518,7 @@ document.getElementById('installBtn2').addEventListener('click',async()=>{
 /* ================= nav ================= */
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.go;if(g==='app')openApp('learn');else{show(g);if(g==='settings')refreshInstallRow();}}));
 document.getElementById('pitchNext').addEventListener('click',()=>{show(isOnboarded()?'splash':'onb2');});
-document.querySelectorAll('#onb2 .p-opt').forEach(b=>b.addEventListener('click',()=>{setRu(b.dataset.ru==='1');setOnboarded();show('splash');}));
+document.querySelectorAll('#onb2 .ds-poster__answer').forEach(b=>b.addEventListener('click',()=>{setRu(b.dataset.ru==='1');setOnboarded();show('splash');}));
 document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.back)));
 tabs.forEach(t=>t.addEventListener('click',()=>setTab(t.dataset.tab)));
 
@@ -690,10 +550,9 @@ function renderPosters(){
   const th=sGet('ds.theme');
   if(th)applyTheme(th);
   else{const dark=matchMedia('(prefers-color-scheme: dark)').matches;
-    document.querySelectorAll('#tgTheme button').forEach(x=>x.classList.toggle('on',x.dataset.v===(dark?'dark':'light')));}
+    setToggle('#tgTheme',x=>x.dataset.v===(dark?'dark':'light'));}
   renderPosters();renderLearn();
 })();
-document.querySelectorAll('.back,.w-continue,.slink,#cardsRestart,#reveal,#installBtn').forEach(el=>{el.innerHTML=el.innerHTML.replace(/→/g,RIGHT).replace(/←/g,'<svg class="ar" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>');});
 </script>
 <script>
   if ('serviceWorker' in navigator) {
@@ -701,4 +560,5 @@ document.querySelectorAll('.back,.w-continue,.slink,#cardsRestart,#reveal,#insta
   }
   if (navigator.storage && navigator.storage.persist) { navigator.storage.persist(); }
 </script>
+</body>
 </html>
