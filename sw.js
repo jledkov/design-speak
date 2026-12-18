@@ -1,6 +1,6 @@
 /* Design Speak service worker — app-shell cache, offline-first.
    Bump CACHE whenever you change index.html, leds.css, app.css or the icons. */
-const CACHE = 'ds-v3';
+const CACHE = 'ds-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,10 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './favicon.ico',
+  './favicon-32x32.png',
+  './og-cover.png'
 ];
 
 self.addEventListener('install', (e) => {

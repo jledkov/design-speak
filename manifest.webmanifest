@@ -1,14 +1,16 @@
 {
   "name": "Design Speak",
   "short_name": "Design Speak",
-  "description": "A trainer that teaches designers to talk about their work — in English.",
+  "id": "/",
+  "description": "Design Speak trains product designers to talk about their work in English — word by word, phrase by phrase, always in a real design context.",
   "lang": "en",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F4F3EE",
   "theme_color": "#E12D1B",
+  "categories": ["education", "productivity"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
