@@ -38,6 +38,14 @@ body.hide-ru .ru { display: none; }
 .poster-top > .ds-poster__label { grid-column: 7 / 13; }
 .poster-cite { margin-top: var(--space-1); margin-left: 50%; }
 .poster-ru { margin-top: 12px; }
+/* Crawler intro under the pitch rewrite; caption scale so the sample stays the hero. */
+#onb1 .seo-intro {
+  margin-top: var(--space-3);
+  max-width: 36ch;
+  font: var(--text-caption);
+  font-weight: 500;
+  opacity: 0.85;
+}
 #installInvite { margin-top: var(--space-4); }
 .inst-lead { margin: 0; max-width: 26ch; font-weight: 600; font-size: clamp(16px, 4.2vw, 19px); line-height: 1.3; }
 .inst-steps { margin: 12px 0 0; font-weight: 500; font-size: 14px; line-height: 20px; }

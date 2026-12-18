@@ -1,24 +1,88 @@
 <!doctype html>
 <html lang="en" data-accent="red">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<title>Design Speak — talk about design in English</title>
+<meta name="description" content="Design Speak trains product designers to talk about their work in English — word by word, phrase by phrase, always in a real design context.">
+<link rel="canonical" href="https://design-speak.ledkov.design/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Ivan Ledkov">
+<link rel="author" href="https://ivanledkov.com/">
+
+<!-- First screen is a poster: accent for the browser chrome -->
 <meta name="theme-color" content="#E12D1B">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Design Speak">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>Design Speak App</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Design Speak">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Design Speak — talk about design in English">
+<meta property="og:description" content="Design Speak trains product designers to talk about their work in English — word by word, phrase by phrase, always in a real design context.">
+<meta property="og:url" content="https://design-speak.ledkov.design/">
+<meta property="og:image" content="https://design-speak.ledkov.design/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I changed the button — I made the primary action impossible to miss">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Design Speak — talk about design in English">
+<meta name="twitter:description" content="Design Speak trains product designers to talk about their work in English — word by word, phrase by phrase, always in a real design context.">
+<meta name="twitter:image" content="https://design-speak.ledkov.design/og-cover.png">
+<meta name="twitter:image:alt" content="I changed the button — I made the primary action impossible to miss">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://design-speak.ledkov.design/#app",
+  "name": "Design Speak",
+  "url": "https://design-speak.ledkov.design/",
+  "description": "Design Speak trains product designers to talk about their work in English — word by word, phrase by phrase, always in a real design context.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern browser with JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://design-speak.ledkov.design/og-cover.png",
+  "author": { "@id": "https://ivanledkov.com/#person" },
+  "publisher": { "@id": "https://ivanledkov.com/#person" }
+}
+</script>
+
+<script>
+  /* Apply saved theme before first paint. */
+  (function () {
+    try {
+      var t = localStorage.getItem("ds.theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="leds.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<noscript><p style="padding:24px">Design Speak needs JavaScript. Design Speak trains product designers to talk about their work in English — word by word, phrase by phrase, always in a real design context.</p></noscript>
 
 <section class="ds-poster" id="onb1">
-  <div class="poster-top"><div class="ds-poster__label">Design Speak</div></div>
-  <div class="ds-poster__body"><div class="ds-poster__weak" id="oWeak"></div><div class="ds-poster__strong" id="oStrong"></div></div>
+  <div class="poster-top"><h1 class="ds-poster__label">Design Speak</h1></div>
+  <div class="ds-poster__body">
+    <div class="ds-poster__weak" id="oWeak"></div>
+    <div class="ds-poster__strong" id="oStrong"></div>
+    <p class="ds-poster__note seo-intro">A bilingual trainer for product and UI/UX designers who need to explain their work in English. Seventeen units across three levels train the skill of talking about decisions — word by word, phrase by phrase, always in a real design context. Progress stays in your browser.</p>
+  </div>
   <div class="ds-poster__bottom"><button class="ds-action ds-action--on-accent ds-arrow" id="pitchNext">Continue</button></div>
 </section>
 <section class="ds-poster" id="onb2" hidden>
@@ -110,7 +174,7 @@
         <a href="https://ledkov.design" target="_blank" rel="noopener">ledkov.design</a>
         <a href="https://github.com/jledkov/design-speak" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="about-ver ds-tnum">v1.0</div>
+      <div class="about-ver ds-tnum">v1.0.1</div>
     </div>
   </main>
 </div>

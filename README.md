@@ -11,6 +11,8 @@
 
 **A trainer that teaches designers to talk about their work — in English.**
 
+Live: [design-speak.ledkov.design](https://design-speak.ledkov.design/)
+
 ![Design Speak walkthrough](design-speak.gif)
 
 UI/UX and product designers often do strong work but describe it in flat, generic words, especially in English: no structure, no decision, no result. Design Speak trains that missing skill — word by word, phrase by phrase, always in a real design context. A polished case study is the by-product; the skill is the point.
