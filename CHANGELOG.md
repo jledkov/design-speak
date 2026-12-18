@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-18
+
+- Remove the extra intro paragraph from the first onboarding poster
+
 ## 1.0.1 — 2026-12-18
 
 - Owner icon and OG image for install and social previews

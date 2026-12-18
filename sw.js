@@ -1,6 +1,6 @@
 /* Design Speak service worker — app-shell cache, offline-first.
    Bump CACHE whenever you change index.html, leds.css, app.css or the icons. */
-const CACHE = 'ds-v5';
+const CACHE = 'ds-v6';
 const ASSETS = [
   './',
   './index.html',
