@@ -49,8 +49,9 @@ Alongside the units, a **flashcard deck** (spaced-repetition style) drills the v
 
 ## Tech
 
-- **One HTML page plus two stylesheets** — no framework, no build step. `leds.css` is a copy of the [LEDS](https://github.com/jledkov/ledkov-design/tree/main/leds) design system, `app.css` holds only this app's own layout. The font is the system font; nothing is downloaded.
-- **State in `localStorage`** (`ds.state` = completed units + learned cards; `ds.streak` / `ds.lastDay` for the daily streak). Everything on the Progress screen is computed from real state.
+- **One HTML page plus two stylesheets** — no framework, no build step. `leds.css` is a copy of the [LEDS](https://github.com/jledkov/ledkov-design/tree/main/leds) design system, `app.css` holds only this app's own layout. The font is the system font.
+- **State in `localStorage`** (`ds.state` = completed units + learned cards; `ds.streak` / `ds.lastDay` for the daily streak). Everything on the Progress screen is computed from real state. Lesson answers stay in the browser.
+- **Page views** are counted with Vercel Web Analytics, loaded from this origin (`/_vercel/insights/script.js`).
 - **Content** is authored in semi-structured Markdown unit files (one per unit) and wired into the app as data, so every lesson carries its own exercises.
 
 ## Run it
@@ -128,8 +129,9 @@ UI/UX- и продуктовые дизайнеры часто делают си
 
 ## Технологии
 
-- **Одна HTML-страница и два файла стилей** — без фреймворка и сборки. `leds.css` — копия дизайн-системы [LEDS](https://github.com/jledkov/ledkov-design/tree/main/leds), `app.css` — только раскладка самого приложения. Шрифт системный, ничего не скачивается.
-- **Состояние в `localStorage`** (`ds.state` = пройденные юниты и выученные карточки; `ds.streak` / `ds.lastDay` — дневной стрик). Всё на экране Progress считается из реального состояния.
+- **Одна HTML-страница и два файла стилей** — без фреймворка и сборки. `leds.css` — копия дизайн-системы [LEDS](https://github.com/jledkov/ledkov-design/tree/main/leds), `app.css` — только раскладка самого приложения. Шрифт системный.
+- **Состояние в `localStorage`** (`ds.state` = пройденные юниты и выученные карточки; `ds.streak` / `ds.lastDay` — дневной стрик). Всё на экране Progress считается из реального состояния. Ответы уроков остаются в браузере.
+- **Просмотры страниц** считаются через Vercel Web Analytics, скрипт грузится с этого же origin (`/_vercel/insights/script.js`).
 - **Контент** написан в полуструктурированных Markdown-файлах юнитов (по файлу на юнит) и подключён в приложение как данные, поэтому у каждого урока свои упражнения.
 
 ## Запуск

@@ -11,7 +11,7 @@ This is a PWA built on **LEDS**, Ivan Ledkov's design system (plain CSS, no buil
 
 - Files: `index.html`, `app.css` (this app's own layout only), `leds.css` (a copy of the design system, never edit by hand), `manifest.webmanifest`, `sw.js`, icons, `og-cover.png`, `robots.txt`, `sitemap.xml`, `vercel.json`.
 - Style only with LEDS classes (`.ds-*`) and tokens (`var(--space-3)`, `var(--accent)`). No raw colours or pixel sizes in `app.css`. Missing something: add it to the design system, then sync `leds.css`.
-- No third-party requests (CDN fonts, scripts, analytics). The font is the system font.
+- No third-party requests (CDN fonts, scripts, analytics). The font is the system font. Owner-approved exception: Vercel Web Analytics page views, loaded same-origin from `/_vercel/insights/script.js`. Do not add other analytics or third-party scripts. The service worker must not intercept or cache `/_vercel/` requests.
 - Offline-first service worker. **Bump `CACHE` in `sw.js` whenever a cached file changes.** Add every new file the first screen needs to `ASSETS`.
 - State in `localStorage`/IndexedDB under the `ds.` prefix, always in try/catch. Nothing leaves the device without the owner's approval.
 - Meta: one `<h1>` and at least 40 words of real text in the static HTML; title at most 60 characters; description 120-160; absolute https canonical, `og:url` equal to it; OG image 1200 x 630; JSON-LD `WebApplication`. Details: META-SEO.md.
