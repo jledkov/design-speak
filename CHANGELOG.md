@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-12-27
+
+- Vercel Web Analytics page views via the same-origin `/_vercel/insights/script.js` script
+- Service worker cache `ds-v7`; analytics requests are not cached or served from the app shell
+
 ## 1.0.2 — 2026-12-18
 
 - Remove the extra intro paragraph from the first onboarding poster

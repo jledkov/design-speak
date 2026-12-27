@@ -1,6 +1,6 @@
 /* Design Speak service worker — app-shell cache, offline-first.
    Bump CACHE whenever you change index.html, leds.css, app.css or the icons. */
-const CACHE = 'ds-v6';
+const CACHE = 'ds-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -30,6 +30,9 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  /* Leave Vercel Web Analytics on the network: do not cache or fall back to the app shell. */
+  if (url.origin === self.location.origin && url.pathname.startsWith('/_vercel/')) return;
   e.respondWith(
     caches.match(e.request).then((hit) =>
       hit || fetch(e.request).then((res) => {
